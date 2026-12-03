@@ -321,6 +321,7 @@ bash setExternalPermissionManagement.sh
 bash setChroot.sh
 bash setSandbox.sh
 bash setOpenShell.sh
+bash setNono.sh
 bash setHeaderSecurity.sh
 bash setNodeServerEndpoint.sh
 bash setLogProperties.sh

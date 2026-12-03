@@ -32,10 +32,23 @@ else
 sed -i "s@^SANDBOX_PATH.*@SANDBOX_PATH\t$SANDBOX_PATH@g" /opt/semosshome/RDF_Map.prop
 fi
 
-if [[ -z "${SANDBOX_IO_DIR}" ]];
-then echo "No defined sandbox io dir"
+# SANDBOX_IO_DIR is the old name of NAMESPACE_IO_DIR (namespace sandbox only); still accepted
+if [[ -z "${NAMESPACE_IO_DIR}" && -n "${SANDBOX_IO_DIR}" ]];
+then
+echo "SANDBOX_IO_DIR is deprecated, use NAMESPACE_IO_DIR"
+NAMESPACE_IO_DIR="$SANDBOX_IO_DIR"
+fi
+
+if [[ -z "${NAMESPACE_IO_DIR}" ]];
+then echo "No defined namespace io dir"
 else
-sed -i "s@^SANDBOX_IO_DIR.*@SANDBOX_IO_DIR\t$SANDBOX_IO_DIR@g" /opt/semosshome/RDF_Map.prop
+sed -i "s@^NAMESPACE_IO_DIR.*@NAMESPACE_IO_DIR\t$NAMESPACE_IO_DIR@g" /opt/semosshome/RDF_Map.prop
+fi
+
+if [[ -z "${NAMESPACE_ALLOW_NETWORK}" ]];
+then echo "No defined namespace allow network flag"
+else
+sed -i "s@^NAMESPACE_ALLOW_NETWORK.*@NAMESPACE_ALLOW_NETWORK\t$NAMESPACE_ALLOW_NETWORK@g" /opt/semosshome/RDF_Map.prop
 fi
 
 if [[ -z "${SANDBOX_ENV_ALLOWLIST}" ]];

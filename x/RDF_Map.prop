@@ -114,16 +114,21 @@ CHROOT_DIR /opt/chroot
 CHROOT_ENABLE true
 CHROOT_SYMLINK_PATHS /usr/lib/python
 # Python user-process sandbox mode: FAKECHROOT (the default, and what any other value means),
-# NAMESPACE (the Linux namespace jail) or OPENSHELL (one OpenShell sandbox per user; needs the
-# openshell CLI, a gateway and the OPENSHELL_ settings below). CHROOT_ENABLE=false turns jailing
-# off whatever the mode is.
+# NAMESPACE (the Linux namespace jail), NONO (a Landlock process jail per user; needs the nono CLI
+# and the NONO_ settings below) or OPENSHELL (one OpenShell sandbox per user; needs the openshell
+# CLI, a gateway and the OPENSHELL_ settings below). CHROOT_ENABLE=false turns jailing off
+# whatever the mode is. Every key with its default: Semoss docs/deployment/sandbox_settings_reference.md
 SANDBOX_MODE FAKECHROOT
 # Colon-separated executable directories exposed inside native Python and CmdExecUtil sandboxes.
 SANDBOX_PATH /usr/lib/python/semossvenv/bin:/usr/local/bin:/usr/bin:/bin
-SANDBOX_IO_DIR /tmp/semoss-sandbox
 # Names of server environment variables, comma-separated, passed on to jailed python and node workers.
 # PATH, LANG, LANGUAGE, LC_ALL and TZ are always passed; the rest of the server's environment is not.
 SANDBOX_ENV_ALLOWLIST
+# NAMESPACE mode only. Short folder for the jail, io and control sockets (AF_UNIX paths max out near 108 bytes).
+# Replaces SANDBOX_IO_DIR, which is still honoured by the server with a deprecation warning.
+NAMESPACE_IO_DIR /tmp/semoss-sandbox
+# NAMESPACE mode only. true gives the jail the host network; false leaves it with no outbound network.
+NAMESPACE_ALLOW_NETWORK false
 # NAMESPACE mode only. true starts the python and node jails with only the variables above;
 # false passes the server's whole environment, secrets included.
 NAMESPACE_SCRUB_ENV true
@@ -160,6 +165,25 @@ OPENSHELL_KEEP_SANDBOX
 OPENSHELL_IDLE_EXIT_MINUTES
 # Connections one user's worker serves at once (default 16)
 OPENSHELL_WORKER_MAX_CLIENTS
+# nono sandbox settings (SANDBOX_MODE NONO). Blank uses the default shown.
+# Path to the nono CLI, 0.80.0 or newer (default nono)
+NONO_CLI
+# Base folder for per-user nono workspaces; keep it short (default <user chroot folder>/.nono-sandbox)
+NONO_ROOT_DIR
+# Short parent folder for per-worker io sockets (default <NONO_ROOT_DIR>/<user>/io)
+NONO_IO_DIR
+# true gives workers unrestricted outbound network and ignores NONO_ALLOW_DOMAINS (default false)
+NONO_ALLOW_ALL_NETWORK
+# Comma-separated hosts workers may reach while NONO_ALLOW_ALL_NETWORK is false; blank blocks all network
+NONO_ALLOW_DOMAINS
+# true starts workers and commands with only the kept environment variables (default true)
+NONO_SCRUB_ENV
+# Extra comma-separated host paths granted read-only inside the jail, e.g. a uv or Homebrew python install
+NONO_READ_PATHS
+# true gives project secrets to code as phantom tokens swapped by nono's proxy (default true)
+NONO_PHANTOM_SECRETS
+# true runs one standalone proxy per user, Linux with Landlock ABI 4+ only (default false)
+NONO_SECRET_PROXY
 # Library packages a project's custom reactors share with the platform, comma separated,
 # on top of the built-in list. The sandbox block list still applies to them.
 PROJECT_REACTOR_SHARED_PACKAGES
