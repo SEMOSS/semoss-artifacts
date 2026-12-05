@@ -10,6 +10,7 @@ VARS=(
     ADMIN_ONLY_PROJECT_ADD_ACCESS
     ADMIN_ONLY_PROJECT_SET_PUBLIC
     ADMIN_ONLY_PROJECT_SET_DISCOVERABLE
+    ADMIN_ONLY_PROJECT_EXTERNAL_MCP
     ADMIN_ONLY_WORKSPACE_ADD
     ADMIN_ONLY_WORKSPACE_DELETE
     ADMIN_ONLY_WORKSPACE_ADD_ACCESS
@@ -20,6 +21,11 @@ VARS=(
     ADMIN_ONLY_SKILL_ADD_ACCESS
     ADMIN_ONLY_SKILL_SET_PUBLIC
     ADMIN_ONLY_SKILL_SET_DISCOVERABLE
+    ADMIN_ONLY_AUTOMATION_ADD
+    ADMIN_ONLY_AUTOMATION_DELETE
+    ADMIN_ONLY_AUTOMATION_ADD_ACCESS
+    ADMIN_ONLY_AUTOMATION_SET_PUBLIC
+    ADMIN_ONLY_AUTOMATION_SET_DISCOVERABLE
     ADMIN_ONLY_INSIGHT_SET_PUBLIC
     ADMIN_ONLY_INSIGHT_ADD_ACCESS
     ADMIN_ONLY_INSIGHT_SHARE
@@ -62,17 +68,16 @@ VARS=(
     ADMIN_ONLY_NON_APPROVED_PROD_ITEM
 )
 
-# if [[ -z $ADMIN_ONLY_FUNCTION_ADD ]]; then
-# echo "No admin only function add flag"
-# else sed -i "s@ADMIN_ONLY_FUNCTION_ADD.*@ADMIN_ONLY_FUNCTION_ADD\t$ADMIN_ONLY_FUNCTION_ADD@g" /opt/semosshome/RDF_Map.prop
-# fi
-
 for VAR in "${VARS[@]}"; do
   VALUE="${!VAR}"
   if [[ -z $VALUE ]]; then
     echo "No ${VAR,,//_/ } flag"   # Lowercase varname, replace _ with space for readable messages
-  else
+  elif grep -q "^${VAR}[[:space:]=:]" "$PROP_FILE"; then
     # whole key only: ^${VAR}.* would also rewrite the line of a longer key (*_ADD matching *_ADD_ACCESS)
     sed -i "s@^${VAR}[[:space:]=:].*@${VAR}\t${VALUE}@g" "$PROP_FILE"
+  else
+    # a key added after this RDF_Map was written goes on a line of its own at the end
+    [[ -n $(tail -c 1 "$PROP_FILE") ]] && echo >> "$PROP_FILE"
+    printf '%s\t%s\n' "$VAR" "$VALUE" >> "$PROP_FILE"
   fi
 done

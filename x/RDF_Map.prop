@@ -2,14 +2,12 @@
 # Paths and folders
 # ------------------------------------------------------------
 BaseFolder	/opt/semosshome
-LOG4J	/opt/semosshome/log4j.prop
 INSIGHT_CACHE_DIR /opt/semosshome/InsightCache
 CSV_INSIGHT_CACHE_FOLDER CSV_Insights
 SOCIAL	/opt/semosshome/social.properties
 EMAIL_TEMPLATES	/opt/semosshome/emailTemplates/
 ADDITIONAL_REACTORS /opt/semosshome/reactors.json
 ADDITIONAL_REACTOR_PACKAGES  
-SHARED_FILE_PATH
 
 # ------------------------------------------------------------
 # Engine and project watchers
@@ -418,11 +416,14 @@ CLAMAV_SCANNING_FS
 # ------------------------------------------------------------
 # Admin only actions
 # ------------------------------------------------------------
+# Projects: code, blocks, insights and notebook projects. Workspaces, skills and automations have their own settings
 ADMIN_ONLY_PROJECT_ADD	false
 ADMIN_ONLY_PROJECT_DELETE	false
 ADMIN_ONLY_PROJECT_ADD_ACCESS	false
 ADMIN_ONLY_PROJECT_SET_PUBLIC	false
 ADMIN_ONLY_PROJECT_SET_DISCOVERABLE	false
+# true lets only admins point a project, of any type, at an external MCP server
+ADMIN_ONLY_PROJECT_EXTERNAL_MCP	false
 ADMIN_ONLY_WORKSPACE_ADD	false
 ADMIN_ONLY_WORKSPACE_DELETE	false
 ADMIN_ONLY_WORKSPACE_ADD_ACCESS	false
@@ -433,6 +434,11 @@ ADMIN_ONLY_SKILL_DELETE	false
 ADMIN_ONLY_SKILL_ADD_ACCESS	false
 ADMIN_ONLY_SKILL_SET_PUBLIC	false
 ADMIN_ONLY_SKILL_SET_DISCOVERABLE	false
+ADMIN_ONLY_AUTOMATION_ADD	false
+ADMIN_ONLY_AUTOMATION_DELETE	false
+ADMIN_ONLY_AUTOMATION_ADD_ACCESS	false
+ADMIN_ONLY_AUTOMATION_SET_PUBLIC	false
+ADMIN_ONLY_AUTOMATION_SET_DISCOVERABLE	false
 ADMIN_ONLY_INSIGHT_SET_PUBLIC	false
 ADMIN_ONLY_INSIGHT_ADD_ACCESS false
 ADMIN_ONLY_INSIGHT_SHARE false
@@ -533,4 +539,5 @@ PROBHIBITED_HEADERS	A;ABORT;ABS;ABSOLUTE;ACCESS;ACTION;ADA;ADD;ADMIN;AFTER;AGGRE
 # ------------------------------------------------------------
 PIPELINE_LANDING_FILTER
 PIPELINE_SOURCE_FILTER
+SHARED_FILE_PATH
 WIDGET_TAB_SHARE_EXPORT_LIST
