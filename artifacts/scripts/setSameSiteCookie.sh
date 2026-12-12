@@ -1,2 +1,4 @@
-sed -i "s@SAMESITE_COOKIE.*@SAMESITE_COOKIE\t$SAMESITE_COOKIE@g" /opt/semosshome/RDF_Map.prop
-sed -i "s@sameSiteCookies=\".*\"@sameSiteCookies=\"$SAMESITE_COOKIE\"@g" $TOMCAT_HOME/conf/context.xml
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop SAMESITE_COOKIE "$SAMESITE_COOKIE"
+sed -i "s@sameSiteCookies=\".*\"@sameSiteCookies=\"$(xml_value "$SAMESITE_COOKIE")\"@g" $TOMCAT_HOME/conf/context.xml

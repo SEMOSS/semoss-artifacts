@@ -54,10 +54,6 @@ ProjectWatcher	prerna.util.ProjectWatcher
 ProjectWatcher_DIR  /opt/semosshome/project
 ProjectWatcher_EXT	.smss
 
-#JobSchedulerWatcher prerna.rpa.JobSchedulerWatcher
-#JobSchedulerWatcher_DIR /opt/semosshome/rpa/json
-#JobSchedulerWatcher_EXT	.json
-
 # ------------------------------------------------------------
 # Deployment and web
 # ------------------------------------------------------------
@@ -82,9 +78,6 @@ PYTHONHOME /usr/lib/python/semossvenv
 PYTHONHOME_SITE_PACKAGES
 #name of the user that runs the native python server
 PY_SERVER_USER
-
-#LD should be picked from env vars
-#LD_LIBRARY_PATH /usr/local/lib/python3.5/dist-packages/jep
 
 # ------------------------------------------------------------
 # R
@@ -185,6 +178,10 @@ NONO_SECRET_PROXY
 # Library packages a project's custom reactors share with the platform, comma separated,
 # on top of the built-in list. The sandbox block list still applies to them.
 PROJECT_REACTOR_SHARED_PACKAGES
+# Maven install folder and local Maven repository that resolve the dependencies in a
+# project's pom.xml; setMVNHome.sh and setM2Home.sh set them from MVN_HOME and CUSTOM_M2
+MVN_HOME
+REPO_HOME
 
 # ------------------------------------------------------------
 # Terminals
@@ -412,6 +409,8 @@ VIRUS_SCANNING_METHOD ClamAV
 CLAMAV_SCANNING_PORT  3310
 CLAMAV_SCANNING_ADDRESS 
 CLAMAV_SCANNING_FS  
+VIRUSTOTAL_API_KEY
+VIRUSTOTAL_USE_CERT false
 
 # ------------------------------------------------------------
 # Admin only actions

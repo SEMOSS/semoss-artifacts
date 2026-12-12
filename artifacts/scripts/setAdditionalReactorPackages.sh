@@ -1,1 +1,3 @@
-sed -i "s@ADDITIONAL_REACTOR_PACKAGES.*@ADDITIONAL_REACTOR_PACKAGES\t$ADDITIONAL_REACTOR_PACKAGES@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop ADDITIONAL_REACTOR_PACKAGES "$ADDITIONAL_REACTOR_PACKAGES"

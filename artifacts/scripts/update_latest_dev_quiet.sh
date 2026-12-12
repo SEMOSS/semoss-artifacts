@@ -21,7 +21,7 @@ latest_version=`curl -L -s "https://oss.sonatype.org/content/repositories/public
 last_updated=`curl -L -s "https://oss.sonatype.org/content/repositories/public/org/semoss/monolith/maven-metadata.xml" | grep "<lastUpdated>.*</lastUpdated>" | sed -e "s#\(.*\)\(<lastUpdated>\)\(.*\)\(</lastUpdated>\)\(.*\)#\3#g"`
 
 if [ -f /opt/semoss-artifacts/ver.txt ]; then
-        source /opt/semoss-artifacts/ver.txt
+        . /opt/semoss-artifacts/ver.txt
 else
         version=0.0.1-SNAPSHOT
 fi
@@ -32,9 +32,9 @@ echo current version is $version
 echo last updated is $last_updated
 
 # If the version is being overridden, or the last updated is greater than the current, then update
-if ! [[ -z "${SEMOSS_VERSION}" ]] || [[ (( $last_updated > $updated )) ]]; then
+if [ -n "${SEMOSS_VERSION}" ] || [ "$last_updated" \> "$updated" ]; then
         # Always use the overridden version if provided 
-        if [[ -z "${SEMOSS_VERSION}" ]]; then
+        if [ -z "${SEMOSS_VERSION}" ]; then
                 version=$latest_version
         else
                 version="${SEMOSS_VERSION}"

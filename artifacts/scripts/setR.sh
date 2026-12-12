@@ -1,48 +1,50 @@
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
 if [ "$R_ON" = "true" ]
-then sed -i "s@USE_R.*@USE_R\ttrue@g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop USE_R true
 fi
 
 if [ "$R_ON" = "false" ]
-then sed -i "s@USE_R.*@USE_R\tfalse@g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop USE_R false
 fi
 
 if [ "$R_CONNECTION_TYPE" = "JRI" ]
-then sed -i "s:R_CONNECTION_JRI.*:R_CONNECTION_JRI\ttrue:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop R_CONNECTION_JRI true
 fi
 
 if [ "$R_CONNECTION_TYPE" = "Rserve" ]
-then sed -i "s:R_CONNECTION_JRI.*:R_CONNECTION_JRI\tfalse:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:IS_USER_RSERVE.*:IS_USER_RSERVE\tfalse:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop R_CONNECTION_JRI false
+put_prop /opt/semosshome/RDF_Map.prop IS_USER_RSERVE false
 fi
 
 if [ "$R_CONNECTION_TYPE" = "User_Rserve_Pooled" ]
-then sed -i "s:R_CONNECTION_JRI.*:R_CONNECTION_JRI\tfalse:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:IS_USER_RSERVE.*:IS_USER_RSERVE\ttrue:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:R_USER_CONNECTION_TYPE.*:R_USER_CONNECTION_TYPE\tpooled:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:RSERVE_CONNECTION_POOL_SIZE.*:RSERVE_CONNECTION_POOL_SIZE\t$R_POOL_SIZE:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop R_CONNECTION_JRI false
+put_prop /opt/semosshome/RDF_Map.prop IS_USER_RSERVE true
+put_prop /opt/semosshome/RDF_Map.prop R_USER_CONNECTION_TYPE pooled
+put_prop /opt/semosshome/RDF_Map.prop RSERVE_CONNECTION_POOL_SIZE "$R_POOL_SIZE"
 fi
 
 if [ "$R_CONNECTION_TYPE" = "User_Rserve_Dedicated" ]
-then sed -i "s:R_CONNECTION_JRI.*:R_CONNECTION_JRI\tfalse:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:IS_USER_RSERVE.*:IS_USER_RSERVE\ttrue:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:R_USER_CONNECTION_TYPE.*:R_USER_CONNECTION_TYPE\tdedicated:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop R_CONNECTION_JRI false
+put_prop /opt/semosshome/RDF_Map.prop IS_USER_RSERVE true
+put_prop /opt/semosshome/RDF_Map.prop R_USER_CONNECTION_TYPE dedicated
 fi
 
 if [ "$R_CONNECTION_TYPE" = "User_Rserve_Single" ]
-then sed -i "s:R_CONNECTION_JRI.*:R_CONNECTION_JRI\tfalse:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:IS_USER_RSERVE.*:IS_USER_RSERVE\ttrue:g" /opt/semosshome/RDF_Map.prop
-sed -i "s:R_USER_CONNECTION_TYPE.*:R_USER_CONNECTION_TYPE\tsingle:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop R_CONNECTION_JRI false
+put_prop /opt/semosshome/RDF_Map.prop IS_USER_RSERVE true
+put_prop /opt/semosshome/RDF_Map.prop R_USER_CONNECTION_TYPE single
 fi
 
 if [ "$R_USER_RECOVERY" = "true" ]
-then sed -i "s:R_USER_RECOVERY_DEFAULT.*:R_USER_RECOVERY_DEFAULT\ttrue:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop R_USER_RECOVERY_DEFAULT true
 fi
 
 if [ "$R_USER_RECOVERY" = "false" ]
-then sed -i "s:R_USER_RECOVERY_DEFAULT.*:R_USER_RECOVERY_DEFAULT\tfalse:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop R_USER_RECOVERY_DEFAULT false
 fi
 
 if [ "$DEFAULT_SCRIPTING_LANGUAGE" = "R" ]
-then sed -i "s:DEFAULT_SCRIPTING_LANGUAGE.*:DEFAULT_SCRIPTING_LANGUAGE\tR:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop DEFAULT_SCRIPTING_LANGUAGE R
 fi
 

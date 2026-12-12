@@ -1,1 +1,3 @@
-sed -i "s@MODEL_INFERENCE_LOGS_ENABLED.*@MODEL_INFERENCE_LOGS_ENABLED\t$MODEL_INFERENCE_LOGS_ENABLED@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop MODEL_INFERENCE_LOGS_ENABLED "$MODEL_INFERENCE_LOGS_ENABLED"

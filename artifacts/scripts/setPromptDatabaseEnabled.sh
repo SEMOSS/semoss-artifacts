@@ -1,1 +1,3 @@
- sed -i "s@PROMPT_DB_ENABLED.*@PROMPT_DB_ENABLED\t$PROMPT_DB_ENABLED@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop PROMPT_DB_ENABLED "$PROMPT_DB_ENABLED"

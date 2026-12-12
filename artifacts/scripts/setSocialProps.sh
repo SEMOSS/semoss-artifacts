@@ -1,10 +1,9 @@
-# Rewrite a "<key>\t<value>" line, escaping sed replacement metacharacters
-# (\ & |) so secrets/URLs/scopes containing them are set verbatim.
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+# set_prop KEY VALUE: sets KEY in social.properties. Each setting is written whenever its env var is set, so a
+# value that changed on an earlier run, or by hand in a mounted file, takes the env var's value again.
 set_prop() {
-	key="$1"
-	value="$2"
-	esc=$(printf '%s' "$value" | sed -e 's/[\\&|]/\\&/g')
-	sed -i "s|^${key}[[:space:]].*|${key}\t${esc}|g;s|^${key}\$|${key}\t${esc}|g" /opt/semosshome/social.properties
+	put_prop /opt/semosshome/social.properties "$1" "$2"
 }
 
 ##### Redirect
@@ -30,7 +29,7 @@ then set_prop native_display_name "$NATIVE_DISPLAY_NAME"
 fi
 
 ##### API USER Properties
-if [ "$ENABLE_API_USER" = "true" ]
+if [ -n "$ENABLE_API_USER" ]
 then set_prop api_user_login "$ENABLE_API_USER"
 fi
 
@@ -83,10 +82,10 @@ for provider in $OAUTH_PROVIDERS
 do
 	PU=$(echo "$provider" | tr '[:lower:]' '[:upper:]')
 
-	# enable flag: {provider}_login defaults to false; flip to true when ENABLE_{PROVIDER}=true
+	# enable flag: {provider}_login takes ENABLE_{PROVIDER} whenever it is set, so false turns a login off again
 	eval "enable_val=\${ENABLE_${PU}}"
-	if [ "$enable_val" = "true" ]
-	then set_prop "${provider}_login" true
+	if [ -n "$enable_val" ]
+	then set_prop "${provider}_login" "$enable_val"
 	fi
 
 	# shared OAuth keys
@@ -158,13 +157,13 @@ then set_prop siteminder_tenant "$SITEMINDER_TENANT"
 fi
 
 ##### CAC, SAML and Windows user Properties
-# login toggle via ENABLE_{CAC|SAML|WINDOWS_USER}=true, button name via {..}_DISPLAY_NAME
+# login toggle via ENABLE_{CAC|SAML|WINDOWS_USER} (true or false), button name via {..}_DISPLAY_NAME
 for provider in cac saml windows_user
 do
 	PU=$(echo "$provider" | tr '[:lower:]' '[:upper:]')
 	eval "enable_val=\${ENABLE_${PU}}"
-	if [ "$enable_val" = "true" ]
-	then set_prop "${provider}_login" true
+	if [ -n "$enable_val" ]
+	then set_prop "${provider}_login" "$enable_val"
 	fi
 	eval "val=\${${PU}_DISPLAY_NAME}"
 	if [ -n "$val" ]
@@ -183,7 +182,7 @@ do
 done
 
 ##### LinOTP Properties
-if [ "$ENABLE_LINOTP" = "true" ]
+if [ -n "$ENABLE_LINOTP" ]
 then set_prop linotp_login "$ENABLE_LINOTP"
 fi
 
@@ -224,7 +223,7 @@ then set_prop linotp_skip_hostname_verify "$LINOTP_SKIP_HOSTNAME_VERIFY"
 fi
 
 ##### LDAP Properties
-if [ "$ENABLE_LDAP" = "true" ]
+if [ -n "$ENABLE_LDAP" ]
 then set_prop ldap_login "$ENABLE_LDAP"
 fi
 

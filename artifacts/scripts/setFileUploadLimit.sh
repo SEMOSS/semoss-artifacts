@@ -1,1 +1,3 @@
-sed -i "s:FILE_TRANSFER_LIMIT.*:FILE_TRANSFER_LIMIT\t$FILE_UPLOAD_LIMIT:g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop FILE_TRANSFER_LIMIT "$FILE_UPLOAD_LIMIT"

@@ -1,1 +1,3 @@
-sed -i "s@USER_MEM_LIMIT.*@USER_MEM_LIMIT\t$USER_MEM_LIMIT@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop USER_MEM_LIMIT "$USER_MEM_LIMIT"

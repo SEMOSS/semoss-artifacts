@@ -1,1 +1,3 @@
-sed -i "s@MEM_PROFILE_SETTINGS.*@MEM_PROFILE_SETTINGS\t$MEM_PROFILE_SETTINGS@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop MEM_PROFILE_SETTINGS "$MEM_PROFILE_SETTINGS"

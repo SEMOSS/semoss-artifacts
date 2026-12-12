@@ -1,11 +1,10 @@
 # collaboration (Brain/Work) settings in RDF_Map.prop; each key only changes when its env var is set
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
 RDF=/opt/semosshome/RDF_Map.prop
 
-# escape sed replacement specials so JSON values pass through
-esc() { printf '%s' "$1" | sed -e 's/[\\&@]/\\&/g'; }
-
-# every key needs a line in x/RDF_Map.prop for sed to replace
-KEYS=(
+# every key needs a line in x/RDF_Map.prop for put_prop to update
+KEYS="
   COLLABORATION_DATABASE_ENABLED
   COLLAB_CLASSIFIER_ENGINE_ID
   COLLAB_CLASSIFIER_CUTOFFS
@@ -20,13 +19,13 @@ KEYS=(
   COLLAB_DELEGATION_MAX_TOTAL_MB
   COLLAB_WORK_ITEMS_PARALLEL
   COLLAB_WORK_EXTRACT_PARALLEL
-)
+"
 
-for KEY in "${KEYS[@]}"; do
-  VALUE="${!KEY}"
-  if [[ -n "$VALUE" ]]; then
+for KEY in $KEYS; do
+  # the value of the env var that KEY names
+  eval "VALUE=\${$KEY}"
+  if [ -n "$VALUE" ]; then
     echo "Setting $KEY"
-    # whole key only, so a key never rewrites the line of a longer one
-    sed -i "s@^${KEY}[[:space:]=:].*@${KEY}\t$(esc "$VALUE")@" $RDF
+    put_prop "$RDF" "$KEY" "$VALUE"
   fi
 done

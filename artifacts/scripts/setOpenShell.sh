@@ -1,25 +1,22 @@
 # OpenShell sandbox settings (SANDBOX_MODE OPENSHELL). Each env var has the name of the RDF_Map.prop
-# key it sets. A key the template lacks is appended instead of silently ignored.
+# key it sets.
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
 RDF_MAP=/opt/semosshome/RDF_Map.prop
 
 set_openshell_prop() {
     local key="$1"
-    local value="${!key}"
-    if [[ -z "${value}" ]]; then
+    local value
+    # the value of the env var that key names
+    eval "value=\${$key}"
+    if [ -z "${value}" ]; then
         return
     fi
-    # & @ and \ are special in the sed replacement
-    local escaped
-    escaped=$(printf '%s' "$value" | sed -e 's/[\\&@]/\\&/g')
-    if grep -q "^${key}\([[:space:]]\|\$\)" "$RDF_MAP"; then
-        sed -i "s@^${key}\([[:space:]].*\)\?\$@${key}\t${escaped}@" "$RDF_MAP"
-    else
-        printf '%s\t%s\n' "$key" "$value" >> "$RDF_MAP"
-    fi
+    put_prop "$RDF_MAP" "$key" "$value"
 }
 
 # The registration below lives under the CLI's HOME, so tell the CLI to use that HOME.
-if [[ -n "${OPENSHELL_CLIENT_URL}" && -z "${OPENSHELL_CLI_HOME}" ]]; then
+if [ -n "${OPENSHELL_CLIENT_URL}" ] && [ -z "${OPENSHELL_CLI_HOME}" ]; then
     OPENSHELL_CLI_HOME=/opt/openshell-home
 fi
 
@@ -34,12 +31,12 @@ done
 # files live under $OPENSHELL_CLI_HOME/.config/openshell. Only when OPENSHELL_CLIENT_URL is set.
 # These names avoid OPENSHELL_GATEWAY*, which the CLI itself reads from its environment
 # (OPENSHELL_GATEWAY_ENDPOINT would bypass the registered gateway and its mTLS files).
-if [[ -n "${OPENSHELL_CLIENT_URL}" ]]; then
+if [ -n "${OPENSHELL_CLIENT_URL}" ]; then
     client_name="${OPENSHELL_CLIENT_NAME:-sandbox}"
     client_certs="${OPENSHELL_CLIENT_CERT_DIR:-/mnt/openshell-mtls}"
     client_dir="${OPENSHELL_CLI_HOME}/.config/openshell/gateways/${client_name}"
     mkdir -p "${client_dir}/mtls"
-    if [[ -f "${client_certs}/ca.crt" && -f "${client_certs}/tls.crt" && -f "${client_certs}/tls.key" ]]; then
+    if [ -f "${client_certs}/ca.crt" ] && [ -f "${client_certs}/tls.crt" ] && [ -f "${client_certs}/tls.key" ]; then
         cp "${client_certs}/ca.crt" "${client_certs}/tls.crt" "${client_certs}/tls.key" "${client_dir}/mtls/"
         chmod 600 "${client_dir}/mtls/tls.key"
     else

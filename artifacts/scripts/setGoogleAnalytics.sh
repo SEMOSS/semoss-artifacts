@@ -1,3 +1,5 @@
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
 if [ -z "${TOMCAT_HOME}" ]; then
         # TOMCAT_HOME is normally exported by the Dockerfile; discover it otherwise
         SCRIPT_TOMCAT_HOME=$(ls -d /opt/apache-tomcat-*/ 2>/dev/null | sort -V | tail -n 1)
@@ -14,7 +16,7 @@ else
         SCRIPT_TOMCAT_HOME="${TOMCAT_HOME}"
 fi
 
-sed -i "s#UA-52251505-1#$GOOGLE_ANALYTICS_ID#g" $SCRIPT_TOMCAT_HOME/webapps/SemossWeb/packages/legacy/app.constants.js
+sed -i "s#UA-52251505-1#$(js_value "$GOOGLE_ANALYTICS_ID")#g" $SCRIPT_TOMCAT_HOME/webapps/SemossWeb/packages/legacy/app.constants.js
 
 if [ "$LEGACY_GOOGLE_ANALYTICS" = "true" ]
 then

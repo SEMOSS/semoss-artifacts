@@ -1,1 +1,3 @@
-sed -i "s@NETTY_R.*@NETTY_R\t$NETTY_R@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop NETTY_R "$NETTY_R"
