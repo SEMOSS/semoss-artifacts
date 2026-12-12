@@ -1,10 +1,11 @@
 #!/bin/bash
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
 
 PROP_FILE="/opt/semosshome/RDF_Map.prop"
 
 # List all the relevant environment variable names as they appear in property file
 
-VARS=(
+VARS="
     ADMIN_ONLY_PROJECT_ADD
     ADMIN_ONLY_PROJECT_DELETE
     ADMIN_ONLY_PROJECT_ADD_ACCESS
@@ -66,18 +67,16 @@ VARS=(
     ADMIN_ONLY_VENV_SET_DISCOVERABLE
     ADMIN_ONLY_VIEW_MENU_BAR
     ADMIN_ONLY_NON_APPROVED_PROD_ITEM
-)
+"
 
-for VAR in "${VARS[@]}"; do
-  VALUE="${!VAR}"
-  if [[ -z $VALUE ]]; then
-    echo "No ${VAR,,//_/ } flag"   # Lowercase varname, replace _ with space for readable messages
-  elif grep -q "^${VAR}[[:space:]=:]" "$PROP_FILE"; then
-    # whole key only: ^${VAR}.* would also rewrite the line of a longer key (*_ADD matching *_ADD_ACCESS)
-    sed -i "s@^${VAR}[[:space:]=:].*@${VAR}\t${VALUE}@g" "$PROP_FILE"
+for VAR in $VARS; do
+  # the value of the env var that VAR names
+  eval "VALUE=\${$VAR}"
+  if [ -z "$VALUE" ]; then
+    # lowercase the name and replace _ with a space for a readable message
+    echo "No $(printf '%s' "$VAR" | tr 'A-Z_' 'a-z ') flag"
   else
-    # a key added after this RDF_Map was written goes on a line of its own at the end
-    [[ -n $(tail -c 1 "$PROP_FILE") ]] && echo >> "$PROP_FILE"
-    printf '%s\t%s\n' "$VAR" "$VALUE" >> "$PROP_FILE"
+    # whole key only, so *_ADD never rewrites the line of *_ADD_ACCESS
+    put_prop "$PROP_FILE" "$VAR" "$VALUE"
   fi
 done

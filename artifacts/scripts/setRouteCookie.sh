@@ -1,1 +1,3 @@
-sed -i "s:MONOLITH_ROUTE.*:MONOLITH_ROUTE\t$MONOLITH_ROUTE:g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop MONOLITH_ROUTE "$MONOLITH_ROUTE"

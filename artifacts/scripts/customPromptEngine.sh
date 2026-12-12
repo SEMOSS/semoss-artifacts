@@ -1,89 +1,91 @@
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
 sed -i "s/H2EmbeddedServerEngine/RDBMSNativeEngine/g" /opt/semosshome/db/PromptDatabase.smss
 
-if [[ -z "${CUSTOM_PROMPT_RDBMS_TYPE}" ]];
+if [ -z "${CUSTOM_PROMPT_RDBMS_TYPE}" ];
 then
   echo "Custom Prompt Engine RDBMS Type is not defined"
 else
   echo "Custom Prompt Engine RDBMS Type is defined"
-  sed -i "s@RDBMS_TYPE.*@RDBMS_TYPE\t$CUSTOM_PROMPT_RDBMS_TYPE@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss RDBMS_TYPE "$CUSTOM_PROMPT_RDBMS_TYPE"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_DRIVER}" ]];
+if [ -z "${CUSTOM_PROMPT_DRIVER}" ];
 then
   echo "Custom Prompt Driver is not defined"
 else
   echo "Custom Prompt Driver is defined"
-  sed -i "s@DRIVER.*@DRIVER\t$CUSTOM_PROMPT_DRIVER@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss DRIVER "$CUSTOM_PROMPT_DRIVER"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_DATABASE}" ]];
+if [ -z "${CUSTOM_PROMPT_DATABASE}" ];
 then
   echo "Custom Prompt Database is not defined"
 else
   echo "Custom Prompt Database is defined"
-  sed -i "s@DATABASE.*@DATABASE\t$CUSTOM_PROMPT_DATABASE@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss DATABASE "$CUSTOM_PROMPT_DATABASE"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_SCHEMA}" ]];
+if [ -z "${CUSTOM_PROMPT_SCHEMA}" ];
 then
   echo "Custom Prompt Schema is not defined"
 else
   echo "Custom Prompt Schema is defined"
-  sed -i "s@SCHEMA.*@SCHEMA\t$CUSTOM_PROMPT_SCHEMA@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss SCHEMA "$CUSTOM_PROMPT_SCHEMA"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_USERNAME}" ]];
+if [ -z "${CUSTOM_PROMPT_USERNAME}" ];
 then
   echo "Custom Prompt USERNAME is not defined"
 else
   echo "Custom Prompt USERNAME is defined"
-  sed -i "s@USERNAME.*@USERNAME\t$CUSTOM_PROMPT_USERNAME@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss USERNAME "$CUSTOM_PROMPT_USERNAME"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_PASSWORD}" ]];
+if [ -z "${CUSTOM_PROMPT_PASSWORD}" ];
 then
   echo "Custom Prompt PASSWORD is not defined"
 else
   echo "Custom Prompt PASSWORD is defined"
-  sed -i "s|PASSWORD.*|PASSWORD\t$CUSTOM_PROMPT_PASSWORD|g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss PASSWORD "$CUSTOM_PROMPT_PASSWORD"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_CONNECTION_URL}" ]];
+if [ -z "${CUSTOM_PROMPT_CONNECTION_URL}" ];
 then
   echo "Custom Prompt CONNECTION_URL is not defined"
 else
   echo "Custom Prompt CONNECTION_URL is defined"
-  sed -i "s@CONNECTION_URL.*@CONNECTION_URL\t$CUSTOM_PROMPT_CONNECTION_URL@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss CONNECTION_URL "$CUSTOM_PROMPT_CONNECTION_URL"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_USE_CONNECTION_POOLING}" ]];
+if [ -z "${CUSTOM_PROMPT_USE_CONNECTION_POOLING}" ];
 then
   echo "Custom Prompt USE_CONNECTION_POOLING is not defined"
 else
   echo "Custom Prompt USE_CONNECTION_POOLING is defined"
-  sed -i "s@USE_CONNECTION_POOLING.*@USE_CONNECTION_POOLING\t$CUSTOM_PROMPT_USE_CONNECTION_POOLING@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss USE_CONNECTION_POOLING "$CUSTOM_PROMPT_USE_CONNECTION_POOLING"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_POOL_MIN_SIZE}" ]];
+if [ -z "${CUSTOM_PROMPT_POOL_MIN_SIZE}" ];
 then
   echo "Custom Prompt POOL_MIN_SIZE is not defined"
 else
   echo "Custom Prompt POOL_MIN_SIZE is defined"
-  sed -i "s@POOL_MIN_SIZE.*@POOL_MIN_SIZE\t$CUSTOM_PROMPT_POOL_MIN_SIZE@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss POOL_MIN_SIZE "$CUSTOM_PROMPT_POOL_MIN_SIZE"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_POOL_MAX_SIZE}" ]];
+if [ -z "${CUSTOM_PROMPT_POOL_MAX_SIZE}" ];
 then
   echo "Custom Prompt POOL_MAX_SIZE is not defined"
 else
   echo "Custom Prompt POOL_MAX_SIZE is defined"
-  sed -i "s@POOL_MAX_SIZE.*@POOL_MAX_SIZE\t$CUSTOM_PROMPT_POOL_MAX_SIZE@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss POOL_MAX_SIZE "$CUSTOM_PROMPT_POOL_MAX_SIZE"
 fi
 
-if [[ -z "${CUSTOM_PROMPT_AUTO_COMMIT}" ]];
+if [ -z "${CUSTOM_PROMPT_AUTO_COMMIT}" ];
 then
   echo "Custom Prompt AUTO_COMMIT is not defined"
 else
   echo "Custom Prompt AUTO_COMMIT is defined"
-  sed -i "s@AUTO_COMMIT.*@AUTO_COMMIT\t$CUSTOM_PROMPT_USE_AUTO_COMMIT@g" /opt/semosshome/db/PromptDatabase.smss
+  put_prop /opt/semosshome/db/PromptDatabase.smss AUTO_COMMIT "$CUSTOM_PROMPT_AUTO_COMMIT"
 fi

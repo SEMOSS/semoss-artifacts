@@ -1,4 +1,6 @@
 #!/bin/bash
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
 if [ -n "$NODE_SERVER_ENDPOINT" ]; then
-    sed -i "s@NODE_SERVER_ENDPOINT.*@NODE_SERVER_ENDPOINT\t$NODE_SERVER_ENDPOINT@g" /opt/semosshome/RDF_Map.prop
+    put_prop /opt/semosshome/RDF_Map.prop NODE_SERVER_ENDPOINT "$NODE_SERVER_ENDPOINT"
 fi

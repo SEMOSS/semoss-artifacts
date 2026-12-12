@@ -1,1 +1,3 @@
-sed -i "s:X_CACHE.*:X_CACHE\ttrue:g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop X_CACHE true

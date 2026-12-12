@@ -1,1 +1,3 @@
-sed -i "s@RESERVED_JAVA_MEM.*@RESERVED_JAVA_MEM\t$RESERVED_JAVA_MEM@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop RESERVED_JAVA_MEM "$RESERVED_JAVA_MEM"

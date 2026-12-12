@@ -127,14 +127,14 @@ for h in /usr/libexec/git-core/git-remote-https /usr/lib/git-core/git-remote-htt
 done
 
 # git-specific libs (RHEL lib64, else Ubuntu multiarch)
-RHEL_LIBS=(/usr/lib64/libcurl.so.4 /usr/lib64/libssl.so.3 /usr/lib64/libcrypto.so.3 /usr/lib64/libz.so.1 /usr/lib64/libgssapi_krb5.so.2)
-UBU_LIBS=(/usr/lib/x86_64-linux-gnu/libcurl.so.4 /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libcrypto.so.3 /usr/lib/x86_64-linux-gnu/libz.so.1)
+RHEL_LIBS="/usr/lib64/libcurl.so.4 /usr/lib64/libssl.so.3 /usr/lib64/libcrypto.so.3 /usr/lib64/libz.so.1 /usr/lib64/libgssapi_krb5.so.2"
+UBU_LIBS="/usr/lib/x86_64-linux-gnu/libcurl.so.4 /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libcrypto.so.3 /usr/lib/x86_64-linux-gnu/libz.so.1"
 found_rhel=0
-for lib in "${RHEL_LIBS[@]}"; do
+for lib in $RHEL_LIBS; do
   if [ -e "$lib" ]; then place_file "$lib"; found_rhel=1; fi
 done
 if [ "$found_rhel" -eq 0 ]; then
-  for lib in "${UBU_LIBS[@]}"; do
+  for lib in $UBU_LIBS; do
     [ -e "$lib" ] && place_file "$lib"
   done
 fi

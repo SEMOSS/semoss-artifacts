@@ -1,3 +1,4 @@
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
 if [ -z "${MVN_HOME}" ]; then
 	SCRIPT_MVN_HOME=/opt/"$(ls /opt/ | grep "apache-maven")"
 	echo "MVN_HOME is $SCRIPT_MVN_HOME"
@@ -9,4 +10,4 @@ else
 	SCRIPT_MVN_HOME="${MVN_HOME}"
 fi
 
-sed -i '1s@^@MVN_HOME\t'"$MVN_HOME"'\n@' /opt/semosshome/RDF_Map.prop
+put_prop /opt/semosshome/RDF_Map.prop MVN_HOME "$SCRIPT_MVN_HOME"

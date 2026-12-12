@@ -1,1 +1,3 @@
-sed -i "s@FRAME_SIZE_LIMIT.*@FRAME_SIZE_LIMIT\t$FRAME_SIZE_LIMIT@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop FRAME_SIZE_LIMIT "$FRAME_SIZE_LIMIT"

@@ -1,1 +1,3 @@
-sed -i "s@DEFAULT_FRAME_TYPE.*@DEFAULT_FRAME_TYPE\t$DEFAULT_FRAME_TYPE@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop DEFAULT_FRAME_TYPE "$DEFAULT_FRAME_TYPE"

@@ -1,1 +1,3 @@
-sed -i "s@CHECK_MEM.*@CHECK_MEM\t$CHECK_MEM@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop CHECK_MEM "$CHECK_MEM"

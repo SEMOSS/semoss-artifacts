@@ -1,1 +1,3 @@
-sed -i "s@DEFAULT_INSIGHT_CACHEABLE.*@DEFAULT_INSIGHT_CACHEABLE\t$DEFAULT_INSIGHT_CACHEABLE@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop DEFAULT_INSIGHT_CACHEABLE "$DEFAULT_INSIGHT_CACHEABLE"

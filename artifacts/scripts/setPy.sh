@@ -1,29 +1,31 @@
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
 if [ "$PY_ON" = "true" ]
-then sed -i "s@USE_PYTHON.*@USE_PYTHON\ttrue@g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop USE_PYTHON true
 fi
 
 if [ "$PY_ON" = "false" ]
-then sed -i "s@USE_PYTHON.*@USE_PYTHON\tfalse@g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop USE_PYTHON false
 fi
 
-if [[ -z "${PY_SERVER_USER}" ]];
+if [ -z "${PY_SERVER_USER}" ];
 then echo "No defined user for running native py server"
 else
-sed -i "s@PY_SERVER_USER.*@PY_SERVER_USER\t$PY_SERVER_USER@g" /opt/semosshome/RDF_Map.prop
+put_prop /opt/semosshome/RDF_Map.prop PY_SERVER_USER "$PY_SERVER_USER"
 fi
 
-if [[ -z "${PYTHONHOME_SITE_PACKAGES}" ]];
+if [ -z "${PYTHONHOME_SITE_PACKAGES}" ];
 then echo "No specific python home site packages declared"
 else
-sed -i "s@PYTHONHOME_SITE_PACKAGES.*@PYTHONHOME_SITE_PACKAGES\t$PYTHONHOME_SITE_PACKAGES@g" /opt/semosshome/RDF_Map.prop
+put_prop /opt/semosshome/RDF_Map.prop PYTHONHOME_SITE_PACKAGES "$PYTHONHOME_SITE_PACKAGES"
 fi
 
-if [[ -z "${SMSS_PYTHONHOME}" ]];
+if [ -z "${SMSS_PYTHONHOME}" ];
 then echo "No specific pythonhome for rdf map declared"
 else
-sed -i "s#^\(PYTHONHOME\) .*#\1 $SMSS_PYTHONHOME#" /opt/semosshome/RDF_Map.prop
+put_prop /opt/semosshome/RDF_Map.prop PYTHONHOME "$SMSS_PYTHONHOME"
 fi
 
 if [ "$DEFAULT_SCRIPTING_LANGUAGE" = "PY" ]
-then sed -i "s:DEFAULT_SCRIPTING_LANGUAGE.*:DEFAULT_SCRIPTING_LANGUAGE\tPY:g" /opt/semosshome/RDF_Map.prop
+then put_prop /opt/semosshome/RDF_Map.prop DEFAULT_SCRIPTING_LANGUAGE PY
 fi

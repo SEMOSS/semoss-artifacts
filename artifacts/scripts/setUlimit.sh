@@ -1,1 +1,3 @@
-sed -i "s@ULIMIT_PROCESS.*@ULIMIT_PROCESS\t$ULIMIT_PROCESS@g" /opt/semosshome/RDF_Map.prop
+. /opt/semoss-artifacts/artifacts/scripts/propValue.sh
+
+put_prop /opt/semosshome/RDF_Map.prop ULIMIT_PROCESS "$ULIMIT_PROCESS"
