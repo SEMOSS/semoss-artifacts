@@ -362,7 +362,7 @@ REDIS_CLUSTER_MAX_ATTEMPTS 5
 #Setting names whose values are secret, comma separated, on top of the built-in rule
 SENSITIVE_KEYS
 SECRET_STORE_ENABLED	false
-#HASHICORP_VAULT, AZURE_KEYVAULT or AWS_SECRETS_MANAGER
+#HASHICORP_VAULT, AZURE_KEYVAULT, AWS_SECRETS_MANAGER or GCP_SECRET_MANAGER
 SECRET_STORE_TYPE		
 #Base Paths For Resources
 SECRETS_DB_PATH
@@ -396,6 +396,16 @@ AWS_SECRETS_MANAGER_ACCESS_KEY
 AWS_SECRETS_MANAGER_SECRET_KEY	
 AWS_SECRETS_MANAGER_SESSION_TOKEN	
 AWS_SECRETS_MANAGER_KMS_KEY_ID	
+
+#GCP Secret Manager
+#Note SECRETS_*_PATH are joined to the ids with a hyphen, any character but alphanumeric, dashes and underscores becomes an underscore
+#Leave the credentials file blank to use Application Default Credentials (Workload Identity on GKE)
+#Leave the project id blank to use the project of the credentials
+#Replica locations are comma separated, such as us-east4, blank lets Google choose
+GCP_SECRET_MANAGER_PROJECT_ID	
+GCP_SECRET_MANAGER_CREDENTIALS_FILE	
+GCP_SECRET_MANAGER_ENDPOINT	
+GCP_SECRET_MANAGER_REPLICA_LOCATIONS	
 
 # ------------------------------------------------------------
 # Security
