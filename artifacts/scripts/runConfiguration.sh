@@ -302,6 +302,7 @@ bash setSandbox.sh
 bash setOpenShell.sh
 bash setNono.sh
 bash setHeaderSecurity.sh
+bash setSamlFilter.sh
 bash setNodeServerEndpoint.sh
 bash setLogProperties.sh
 bash setWebSearchProperties.sh

@@ -134,7 +134,7 @@ Scripts that target `web.xml` mutate `$TOMCAT_HOME/webapps/Monolith/WEB-INF/web.
 
 The canonical Servlet deployment descriptor for Monolith. Contains:
 - Filter chain: `SetCharacterEncoding` → `HeaderSecurityFilter` → `StartUpSuccessFilter` → `NoUserExistsFilter` → `SessionCounterExceededFilter` → `MemoryCheckFilter` → `ShareSessionFilter` → `ApiUserLoginFilter` → `UserAccessKeyFilter` → `CodeAssistantFilter` → `OpenAIFilter` → `SchedulerFilter` → `NoUserInSessionFilter` → `AccountLockedFilter` → `AdminStartupFilter` → `PublicHomeCheckFilter`
-- **Commented-out** optional filters (toggled by `set*.sh` at runtime): CSRF (`<!--CSRF_FILTER_FLAG_START...END-->`), CORS (`<!--CORS_FILTER_FLAG...END-->`), SAML/SSO/CAC/PIV/Waffle and UserExists. The comment delimiters are the sed targets
+- **Commented-out** optional filters (toggled by `set*.sh` at runtime): CSRF (`<!--CSRF_FILTER_FLAG_START...END-->`), CORS (`<!--CORS_FILTER_FLAG...END-->`), the SAML filters IdpSamlFilter (`<!--IDP_SSO_FILTER_FLAG_START...END-->`) and SpSamlFilter (`<!--SP_SSO_FILTER_FLAG_START...END-->`), CAC/PIV/Waffle and UserExists. The comment delimiters are the sed targets
 - Servlet mappings: `MainApplication` (`/api/*`), `GitHubApplication` (`/github/*`), `MicrosoftGraphApplication` (`/msgraph/*`), `HealthApplication` (`/health/*`), `AdminApplication` (`/adminconfig/*`), `SamlVerifierServlet` (`/saml/config/fedletapplication`)
 - Context params: log4j configuration and the logout page (`use-logout-page`, `custom-logout-url`)
 
@@ -163,6 +163,7 @@ OAuth/SSO configuration template. Contains no `<PLACEHOLDER>` sentinels: every v
 | `ENABLE_CORS=true`, with `CORS_ALLOWED_ORIGINS`, `CORS_SUPPORT_CREDENTIALS` | `setCors.sh` | `web.xml` (uncomments the CORS filter, sets its allowed origins and credentials) |
 | `ENABLE_CSRF=true` | `setCSRF.sh` | `web.xml` (uncomments CSRF filter) |
 | `USER_EXISTS_FILTER=true` | `setUserExistsFilter.sh` | `web.xml` (uncomments the UserExistsFilter) |
+| `SAML_FILTER=sp`, `idp` or `none`, with `SAML_FILTER_COOKIE_DOMAIN` | `setSamlFilter.sh` | `web.xml` (sends everyone who is not signed in to SAML: `sp` turns on SpSamlFilter, where SEMOSS sends the login request, `idp` turns on IdpSamlFilter, where the identity provider starts the login through its `idpssoinit` endpoint; the other one goes off, and `none` turns both off. `SAML_FILTER_COOKIE_DOMAIN` sets both filters' `customDomain`, a parent domain whose subdomains share one session cookie) |
 | `VIRUS_SCANNING_ENABLED`, `VIRUS_SCANNING_METHOD`, `CLAMAV_SCANNING_ADDRESS`, `CLAMAV_SCANNING_PORT`, `CLAMAV_SCANNING_FS`, `VIRUSTOTAL_API_KEY`, `VIRUSTOTAL_USE_CERT` | `setVirusScanning.sh` | `RDF_Map.prop` |
 | `OPTIONAL_COOKIES=<list>` | `setOptionalCookies.sh` | SemossWeb `packages/legacy/app.constants.js` |
 | `CUSTOM_LM_CONNECTION_URL=<url>` | `customLocalMasterEngine.sh` | LocalMaster SMSS file |
