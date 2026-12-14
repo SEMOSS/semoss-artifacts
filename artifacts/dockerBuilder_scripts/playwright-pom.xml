@@ -7,10 +7,13 @@
   <artifactId>playwright-minimal</artifactId>
   <version>0.1</version>
   <dependencies>
+    <!-- Keep this version the same as the playwright dependency in the Semoss pom.xml.
+         Semoss runs Playwright at that version, and the Ubuntu Docker images run
+         install-deps from this pom to install the Linux packages its Chromium needs. -->
     <dependency>
       <groupId>com.microsoft.playwright</groupId>
       <artifactId>playwright</artifactId>
-      <version>1.48.0</version>
+      <version>1.65.2</version>
     </dependency>
   </dependencies>
 </project>
