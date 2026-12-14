@@ -19,18 +19,19 @@ fi
 
 # FIPS 140-3 variant selection.
 #
-# Off by default, so existing builds are unchanged. Enable with the environment
-# variable SEMOSS_FIPS=true or by passing --fips.
+# Off by default. Enable with the environment variable SEMOSS_FIPS=true or by
+# passing --fips.
 #
-# The FIPS build of Monolith publishes the WEB-INF/lib payload under the
-# "libraries-fips" classifier, with BouncyCastle omitted because the container
-# supplies the validated bc-fips on the system classloader instead. The war is
-# byte-identical between variants (it carries only semoss-<ver>*), so it is not
-# republished and needs no classifier.
+# Each Monolith deploy build publishes the WEB-INF/lib payload under two
+# classifiers of the same version: "libraries", and "libraries-fips" with
+# BouncyCastle omitted because the -fips container supplies the validated
+# bc-fips on the system classloader. Both variants use the same war (its
+# WEB-INF/lib carries only semoss-<ver>*), which has no classifier.
 #
 # Selecting the tomcat -fips base WITHOUT this would pull the standard tarball,
-# putting an unvalidated BouncyCastle in WEB-INF/lib beside the validated
-# bc-fips. That boots cleanly and is quietly non-compliant.
+# putting a second copy of the -fips jars in WEB-INF/lib beside the container's
+# bc-fips on the system classloader: two copies of org.bouncycastle.* across two
+# classloaders. That boots cleanly and is quietly non-compliant.
 for arg in "$@"; do
 	if [ "$arg" = "--fips" ]; then
 		SEMOSS_FIPS=true

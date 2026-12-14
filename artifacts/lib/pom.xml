@@ -5,9 +5,11 @@
   <version>${ci.version}</version>
   <properties>
     <ci.version>0.0.1-SNAPSHOT</ci.version>
-    <!-- The WEB-INF/lib payload ships as a classified tar.gz. The FIPS build
-         publishes the libraries-fips classifier (same contents minus
-         BouncyCastle, which the container supplies). -->
+    <!-- The WEB-INF/lib payload ships as a classified tar.gz. The Monolith
+         deploy build publishes both the libraries classifier and the
+         libraries-fips classifier (same contents minus BouncyCastle, which the
+         -fips container supplies); update_latest_dev.sh selects libraries-fips
+         with -Dmonolith.lib.classifier when SEMOSS_FIPS=true. -->
     <monolith.lib.classifier>libraries</monolith.lib.classifier>
   </properties>
   <build>

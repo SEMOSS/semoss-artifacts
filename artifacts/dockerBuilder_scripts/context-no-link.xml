@@ -32,12 +32,14 @@
     <!-- "SHA1PRNG" with no provider, and the defaults below reproduce that      -->
     <!-- exactly, so leaving these unset changes nothing.                        -->
     <!--                                                                         -->
-    <!-- Override per deployment with container environment variables:           -->
+    <!-- FIPS 140-3 deployments need both of these:                              -->
     <!--   SESSION_SECURE_RANDOM_PROVIDER=BCFIPS                                 -->
     <!--   SESSION_SECURE_RANDOM_ALGORITHM=DEFAULT                               -->
-    <!-- FIPS 140-3 deployments MUST set both. BCFIPS does not implement         -->
-    <!-- SHA1PRNG, so Tomcat's default silently resolves to SUN and JSESSIONID   -->
-    <!-- entropy comes from outside the validated module with nothing logged.    -->
+    <!-- setenv.sh on the -fips Tomcat base sets these values, and a container   -->
+    <!-- environment value overrides them per deployment. BCFIPS does not        -->
+    <!-- implement SHA1PRNG, so Tomcat's default silently resolves to SUN and    -->
+    <!-- JSESSIONID entropy comes from outside the validated module with nothing -->
+    <!-- logged.                                                                 -->
     <!--                                                                         -->
     <!-- Env var substitution needs EnvironmentPropertySource, which setenv.sh   -->
     <!-- enables via org.apache.tomcat.util.digester.PROPERTY_SOURCE. Without it -->
