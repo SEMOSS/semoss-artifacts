@@ -135,6 +135,30 @@ else
 put_prop /opt/semosshome/RDF_Map.prop AWS_SECRETS_MANAGER_KMS_KEY_ID "$AWS_SECRETS_MANAGER_KMS_KEY_ID"
 fi
 
+if [ -z "${GCP_SECRET_MANAGER_PROJECT_ID}" ];
+then echo "No defined gcp secret manager project id"
+else
+put_prop /opt/semosshome/RDF_Map.prop GCP_SECRET_MANAGER_PROJECT_ID "$GCP_SECRET_MANAGER_PROJECT_ID"
+fi
+
+if [ -z "${GCP_SECRET_MANAGER_CREDENTIALS_FILE}" ];
+then echo "No defined gcp secret manager credentials file"
+else
+put_prop /opt/semosshome/RDF_Map.prop GCP_SECRET_MANAGER_CREDENTIALS_FILE "$GCP_SECRET_MANAGER_CREDENTIALS_FILE"
+fi
+
+if [ -z "${GCP_SECRET_MANAGER_ENDPOINT}" ];
+then echo "No defined gcp secret manager endpoint"
+else
+put_prop /opt/semosshome/RDF_Map.prop GCP_SECRET_MANAGER_ENDPOINT "$GCP_SECRET_MANAGER_ENDPOINT"
+fi
+
+if [ -z "${GCP_SECRET_MANAGER_REPLICA_LOCATIONS}" ];
+then echo "No defined gcp secret manager replica locations"
+else
+put_prop /opt/semosshome/RDF_Map.prop GCP_SECRET_MANAGER_REPLICA_LOCATIONS "$GCP_SECRET_MANAGER_REPLICA_LOCATIONS"
+fi
+
 if [ -z "${SENSITIVE_KEYS}" ];
 then echo "No defined sensitive keys"
 else
