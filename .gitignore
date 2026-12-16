@@ -1,6 +1,7 @@
 /*
 !.gitignore
 !AGENTS.md
+!LICENSE
 !artifacts/
 artifacts/cluster/*
 !artifacts/cluster/pom.xml
