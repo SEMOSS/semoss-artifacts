@@ -145,10 +145,13 @@
         <!-- Access log processes all example.
              Documentation at: /docs/config/valve.html
              Note: The pattern used is equivalent to using pattern="common" -->
-        <!-- SEMOSS: custom access log fields -->
+        <!-- SEMOSS: custom access log fields
+             session: the hash of the session id, which Monolith keeps in the session. It is the same hash the
+             application logs have. The session cookie itself must never be logged: it signs its holder in.
+             request: the method, path and protocol. The query string can hold a login code or a key, so it is left out. -->
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
                prefix="access_log" suffix=".txt"
-               pattern="ip=%h timestamp=%{yyyy-MM-dd'T'HH:mm:ss.SSSZ}t session=%{monolith}c userid=%{log_semoss_user_id}s request=&quot;%r&quot; status=%s requestTime=%D bytesSent=%b" />
+               pattern="ip=%h timestamp=%{yyyy-MM-dd'T'HH:mm:ss.SSSZ}t session=%{log_semoss_session_hash}s userid=%{log_semoss_user_id}s request=&quot;%m %U %H&quot; status=%s requestTime=%D bytesSent=%b" />
 
         <!-- SEMOSS: enabled by setErrorReportValveEnabled.sh, which strips the
              ERROR_REPORT_VALVE_START / ERROR_REPORT_VALVE_END markers -->
