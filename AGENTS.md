@@ -191,6 +191,7 @@ OAuth/SSO configuration template. Contains no `<PLACEHOLDER>` sentinels: every v
 | `MONOLITH_COOKIE=<name>` | `setMonolithCookie.sh` | `web.xml` |
 | `MONOLITH_COOKIE_PATH=<path>` (optional override; when only `FE_ROUTE` is set, `/` is added if `web.xml` has no path) | `setMonolithCookiePath.sh` | `web.xml` session `cookie-config` |
 | `SEMOSS_MAX_POST_SIZE=<bytes>` | `setMaxPostSize.sh` | `server.xml` |
+| `SEMOSS_MAX_HEADER_SIZE=<bytes>` (default `32768` baked into `server.xml`; Tomcat's own default is 8192) | `setMaxHeaderSize.sh` | `server.xml` connector `maxHttpHeaderSize` |
 | `FE_ROUTE=<path>` | `updateFEIndexHtml.sh` | SemossWeb `packages/*/dist/index.html` except `legacy` (the `MODULE` in the `semoss-env` tag) |
 | `SEMOSS_VERSION=<ver>` | (read by `update_latest_dev.sh`) | pins artifact version at build |
 | `SEMOSS_FIPS=true` | (read by `update_latest_dev.sh`) | pulls the `libraries-fips` Monolith libraries at build |
