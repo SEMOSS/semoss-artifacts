@@ -1,4 +1,5 @@
 #!/bin/bash
+. /opt/semoss-artifacts/artifacts/scripts/mavenUnpack.sh
 
 if [ -z "${TOMCAT_HOME}" ]; then
 	# TOMCAT_HOME is normally exported by the Dockerfile; discover it otherwise
@@ -40,38 +41,36 @@ if [ -n "${SEMOSS_VERSION}" ] || [ "$last_updated" \> "$updated" ]; then
                 version="${SEMOSS_VERSION}"
         fi
 
-        # Cleanup
+        # Clear the downloads of an earlier update
         rm -rf /opt/semoss-artifacts/artifacts/home/semoss*
         rm -rf /opt/semoss-artifacts/artifacts/web/semoss*
         rm -rf /opt/semoss-artifacts/artifacts/war/monolith*
         rm -rf /opt/semoss-artifacts/artifacts/lib/monolith*
         rm -rf /root/.m2/repository/org/semoss
-        cd /opt/semosshome
+
+        # Download and check every artifact before the installed version is removed
+        echo "Updating to version.. $version"
+        maven_unpack /opt/semoss-artifacts/artifacts/home -Dci.version=$version -q || update_failed "could not download semosshome $version"
+        maven_unpack /opt/semoss-artifacts/artifacts/web -Dci.version=$version -q || update_failed "could not download SemossWeb $version"
+        maven_unpack /opt/semoss-artifacts/artifacts/war -Dci.version=$version -q || update_failed "could not download the Monolith $version war"
+        maven_unpack /opt/semoss-artifacts/artifacts/lib -Dci.version=$version -q || update_failed "could not download the Monolith $version libraries"
+        require_path "/opt/semoss-artifacts/artifacts/home/semoss*/"
+        require_path "/opt/semoss-artifacts/artifacts/web/semoss*/"
+        require_path "/opt/semoss-artifacts/artifacts/war/monolith*/WEB-INF/classes"
+        require_path "/opt/semoss-artifacts/artifacts/war/monolith*/WEB-INF/lib/semoss-*.jar"
+        require_path "/opt/semoss-artifacts/artifacts/lib/monolith*/WEB-INF/lib/*.jar"
+
+        # Replace the installed version
+        cd /opt/semosshome || update_failed "/opt/semosshome is missing"
         find . -maxdepth 1 \! -name 'db' \! -name 'semoss-artifacts' \! -name '.' \! -name '..' -exec rm -rf {} +
         rm -rf $SCRIPT_TOMCAT_HOME/webapps/SemossWeb
         rm -rf $SCRIPT_TOMCAT_HOME/webapps/Monolith
-
-        # Setup
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/SemossWeb
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/Monolith
-
-        echo "Updating to version.. $version"
-        cd /opt/semoss-artifacts/artifacts/home && mvn clean install -Dci.version=$version -q
         cp -r /opt/semoss-artifacts/artifacts/home/semoss*/* /opt/semosshome
-	rm -r /opt/semoss-artifacts/artifacts/home/semoss*
-	rm -r /opt/semoss-artifacts/artifacts/home/target
-        cd /opt/semoss-artifacts/artifacts/web && mvn clean install -Dci.version=$version -q
         cp -r /opt/semoss-artifacts/artifacts/web/semoss*/* $SCRIPT_TOMCAT_HOME/webapps/SemossWeb
-	rm -r /opt/semoss-artifacts/artifacts/web/semoss*
-	rm -r /opt/semoss-artifacts/artifacts/web/target
-        cd /opt/semoss-artifacts/artifacts/war && mvn clean install -Dci.version=$version -q
         cp -r /opt/semoss-artifacts/artifacts/war/monolith*/* $SCRIPT_TOMCAT_HOME/webapps/Monolith
-	rm -r /opt/semoss-artifacts/artifacts/war/monolith*
-	rm -r /opt/semoss-artifacts/artifacts/war/target
-        cd /opt/semoss-artifacts/artifacts/lib && mvn clean install -Dci.version=$version -q
         cp -r /opt/semoss-artifacts/artifacts/lib/monolith*/* $SCRIPT_TOMCAT_HOME/webapps/Monolith
-	rm -r /opt/semoss-artifacts/artifacts/lib/monolith*
-	rm -r /opt/semoss-artifacts/artifacts/lib/target
         cp -r /opt/semoss-artifacts/x/RDF_Map.prop /opt/semosshome
         cp -r /opt/semoss-artifacts/x/social.properties /opt/semosshome
         #cp -r /opt/semoss-artifacts/x/log4j.prop /opt/semosshome 
@@ -79,6 +78,16 @@ if [ -n "${SEMOSS_VERSION}" ] || [ "$last_updated" \> "$updated" ]; then
 
         # RDF bugfix
         mv $SCRIPT_TOMCAT_HOME/webapps/Monolith/WEB-INF/lib/dsiutils-2.4.2.jar $SCRIPT_TOMCAT_HOME/lib
+
+        # Remove the downloads once they are installed
+        rm -rf /opt/semoss-artifacts/artifacts/home/semoss*
+        rm -rf /opt/semoss-artifacts/artifacts/home/target
+        rm -rf /opt/semoss-artifacts/artifacts/web/semoss*
+        rm -rf /opt/semoss-artifacts/artifacts/web/target
+        rm -rf /opt/semoss-artifacts/artifacts/war/monolith*
+        rm -rf /opt/semoss-artifacts/artifacts/war/target
+        rm -rf /opt/semoss-artifacts/artifacts/lib/monolith*
+        rm -rf /opt/semoss-artifacts/artifacts/lib/target
 
         echo "version=$latest_version" > /opt/semoss-artifacts/ver.txt
         echo "updated=$last_updated" >> /opt/semoss-artifacts/ver.txt

@@ -60,13 +60,14 @@ RUN cd /opt && git clone https://github.com/SEMOSS/semoss-artifacts \
 
 `update_latest_dev.sh` does:
 1. Queries `oss.sonatype.org` for the latest published `org.semoss:monolith` version (or uses `$SEMOSS_VERSION` env var to pin a specific version). With `SEMOSS_FIPS=true` (a Dockerfile build arg) or `--fips`, the Monolith libraries come from the `libraries-fips` classifier.
-2. Runs `mvn clean install` in each of `artifacts/home/`, `artifacts/war/`, `artifacts/web/`, `artifacts/lib/` — each POM uses the Maven dependency plugin to download and unpack the corresponding Maven artifact.
-3. Copies the unpacked artifacts to their destinations:
+2. Runs `mvn clean install` in each of `artifacts/home/`, `artifacts/web/`, `artifacts/war/`, `artifacts/lib/` through `maven_unpack` from `mavenUnpack.sh`, which tries each one 3 times. Each POM uses the Maven dependency plugin to download and unpack the corresponding Maven artifact.
+3. Checks the unpacked artifacts with `require_path`: the war has `WEB-INF/classes` and the Semoss jar, and the libraries tarball has its jars. A download that fails all 3 tries, or a missing file, ends the script with exit code 1 before it removes anything: the Docker build fails, and in a running container the installed version stays in place. The other `update_latest_*.sh` scripts download and check through the same helpers before they replace anything.
+4. Removes the installed version (everything in `/opt/semosshome` except `db`, and both webapps) and copies the unpacked artifacts to their destinations:
    - `artifacts/home/semoss-*/` → `/opt/semosshome`
    - `artifacts/web/semoss-*/`  → `$TOMCAT_HOME/webapps/SemossWeb`
    - `artifacts/war/monolith-*/` → `$TOMCAT_HOME/webapps/Monolith`
    - `artifacts/lib/monolith-*/` → `$TOMCAT_HOME/webapps/Monolith`
-4. Copies config templates from `x/` to their live locations:
+5. Copies config templates from `x/` to their live locations:
    - `x/RDF_Map.prop`     → `/opt/semosshome/RDF_Map.prop`
    - `x/social.properties`→ `/opt/semosshome/social.properties`
    - `x/log4j2.xml`       → `/opt/semosshome/log4j2.xml`

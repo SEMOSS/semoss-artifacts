@@ -1,4 +1,5 @@
 #!/bin/bash
+. /opt/semoss-artifacts/artifacts/scripts/mavenUnpack.sh
 
 latest_version=`curl -L -s "https://oss.sonatype.org/content/groups/public/org/semoss/semosscluster/maven-metadata.xml" | grep "<release>.*</release>" | sed -e "s#\(.*\)\(<release>\)\(.*\)\(</release>\)\(.*\)#\3#g"`
  
@@ -21,14 +22,18 @@ if [ -n "${SEMOSS_VERSION}" ] || [ "$latest_version" \> "$version" ]; then
                 version="${SEMOSS_VERSION}"
         fi
 
-        # Cleanup
+        # Clear the downloads of an earlier update
         rm -rf /opt/semoss-artifacts/artifacts/cluster/semoss*
         rm -rf /root/.m2/repository/org/semoss
-        rm -f /opt/semosscluster.jar
 
+        # Download and package the new version before the installed jar is removed
         echo "Updating to version.. $version"
-        cd /opt/semoss-artifacts/artifacts/cluster && mvn clean install -Dci.version=$version
-        cd /opt/semoss-artifacts/artifacts/cluster/semosscluster-$version && jar cf ../semosscluster-$version.jar *
+        maven_unpack /opt/semoss-artifacts/artifacts/cluster -Dci.version=$version || update_failed "could not download semosscluster $version"
+        require_path "/opt/semoss-artifacts/artifacts/cluster/semosscluster-$version/"
+        cd /opt/semoss-artifacts/artifacts/cluster/semosscluster-$version && jar cf ../semosscluster-$version.jar * || update_failed "could not package semosscluster $version"
+
+        # Replace the installed jar
+        rm -f /opt/semosscluster.jar
         cp /opt/semoss-artifacts/artifacts/cluster/semosscluster-$version.jar /opt/semosscluster.jar
 
         echo "version=$latest_version" > /opt/semoss-artifacts/ver.txt

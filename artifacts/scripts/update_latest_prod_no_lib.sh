@@ -1,4 +1,5 @@
 #!/bin/bash
+. /opt/semoss-artifacts/artifacts/scripts/mavenUnpack.sh
 
 if [ -z "${TOMCAT_HOME}" ]; then
         # TOMCAT_HOME is normally exported by the Dockerfile; discover it otherwise
@@ -38,13 +39,25 @@ if [ -n "${SEMOSS_VERSION}" ] || [ "$latest_version" \> "$version" ]; then
                 version="${SEMOSS_VERSION}"
         fi
 
-        # Cleanup
+        # Clear the downloads of an earlier update
         rm -rf /opt/semoss-artifacts/artifacts/home/semoss*
         rm -rf /opt/semoss-artifacts/artifacts/web/semoss*
         rm -rf /opt/semoss-artifacts/artifacts/war/monolith*
         rm -rf /opt/semoss-artifacts/artifacts/lib/monolith*
         rm -rf /root/.m2/repository/org/semoss
-        cd /opt/semosshome
+
+        # Download and check every artifact before the installed version is removed
+        echo "Updating to version.. $version"
+        maven_unpack /opt/semoss-artifacts/artifacts/home -Dci.version=$version || update_failed "could not download semosshome $version"
+        maven_unpack /opt/semoss-artifacts/artifacts/web -Dci.version=$version || update_failed "could not download SemossWeb $version"
+        maven_unpack /opt/semoss-artifacts/artifacts/war -Dci.version=$version || update_failed "could not download the Monolith $version war"
+        require_path "/opt/semoss-artifacts/artifacts/home/semoss*/"
+        require_path "/opt/semoss-artifacts/artifacts/web/semoss*/"
+        require_path "/opt/semoss-artifacts/artifacts/war/monolith-$version/WEB-INF/classes"
+        require_path "/opt/semoss-artifacts/artifacts/war/monolith-$version/WEB-INF/lib/semoss-$version.jar"
+
+        # Replace the installed version, keeping the libraries in WEB-INF/lib
+        cd /opt/semosshome || update_failed "/opt/semosshome is missing"
         find . -maxdepth 1 \! -name 'db' \! -name 'semoss-artifacts' \! -name '.' \! -name '..' -exec rm -rf {} +
         rm -rf $SCRIPT_TOMCAT_HOME/webapps/SemossWeb
         rm -rf $SCRIPT_TOMCAT_HOME/webapps/Monolith/META-INF
@@ -53,8 +66,6 @@ if [ -n "${SEMOSS_VERSION}" ] || [ "$latest_version" \> "$version" ]; then
         rm -rf $SCRIPT_TOMCAT_HOME/webapps/Monolith/noUserFail
         rm -rf $SCRIPT_TOMCAT_HOME/webapps/Monolith/share
         rm -rf $SCRIPT_TOMCAT_HOME/webapps/Monolith/WEB-INF/classes
-
-        # Setup
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/SemossWeb
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/Monolith
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/Monolith/META-INF
@@ -63,14 +74,10 @@ if [ -n "${SEMOSS_VERSION}" ] || [ "$latest_version" \> "$version" ]; then
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/Monolith/noUserFail
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/Monolith/share
         mkdir -p $SCRIPT_TOMCAT_HOME/webapps/Monolith/WEB-INF/classes
-        find $SCRIPT_TOMCAT_HOME/webapps/Monolith/WEB-INF/lib -type f -name '*semoss*.jar' -delete
-
-        echo "Updating to version.. $version"
-        cd /opt/semoss-artifacts/artifacts/home && mvn clean install -Dci.version=$version
+        # Only the Semoss jar, semoss-<version>.jar: semoss-jdbc and the other libraries stay
+        find $SCRIPT_TOMCAT_HOME/webapps/Monolith/WEB-INF/lib -type f -name 'semoss-[0-9]*.jar' -delete
         cp -r /opt/semoss-artifacts/artifacts/home/semoss*/* /opt/semosshome
-        cd /opt/semoss-artifacts/artifacts/web && mvn clean install -Dci.version=$version
         cp -r /opt/semoss-artifacts/artifacts/web/semoss*/* $SCRIPT_TOMCAT_HOME/webapps/SemossWeb
-        cd /opt/semoss-artifacts/artifacts/war && mvn clean install -Dci.version=$version
         cp -r /opt/semoss-artifacts/artifacts/war/monolith-$version/META-INF/* $SCRIPT_TOMCAT_HOME/webapps/Monolith/META-INF
         cp -r /opt/semoss-artifacts/artifacts/war/monolith-$version/setAdmin/* $SCRIPT_TOMCAT_HOME/webapps/Monolith/setAdmin
         cp -r /opt/semoss-artifacts/artifacts/war/monolith-$version/startUpFail/* $SCRIPT_TOMCAT_HOME/webapps/Monolith/startUpFail
