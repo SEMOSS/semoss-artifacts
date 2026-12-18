@@ -278,6 +278,11 @@ echo "Setting SEMOSS_MAX_POST_SIZE to ${SEMOSS_MAX_POST_SIZE} in server.xml"
 sh setMaxPostSize.sh "${SEMOSS_MAX_POST_SIZE}" "${SCRIPT_TOMCAT_HOME}"
 fi
 
+if [ -n "${SEMOSS_MAX_HEADER_SIZE}" ]; then
+echo "Setting SEMOSS_MAX_HEADER_SIZE to ${SEMOSS_MAX_HEADER_SIZE} in server.xml"
+sh setMaxHeaderSize.sh "${SEMOSS_MAX_HEADER_SIZE}" "${SCRIPT_TOMCAT_HOME}"
+fi
+
 bash setServerDefaultPage.sh
 sh setModelInferenceLogsEnabled.sh
 sh setPromptDatabaseEnabled.sh
