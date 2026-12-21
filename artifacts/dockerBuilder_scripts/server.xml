@@ -62,11 +62,13 @@
          Define a non-SSL/TLS HTTP/1.1 Connector on port 8080
     -->
     <!-- SEMOSS: compression enabled, explicit NIO protocol, sendfile on.
-         NOTE: setMaxPostSize.sh injects a maxPostSize attribute by matching the 8080 port attribute below - do not reword that attribute. -->
+         NOTE: setMaxPostSize.sh injects a maxPostSize attribute by matching the 8080 port attribute below - do not reword that attribute.
+         maxHttpHeaderSize defaults to 32 KB (Tomcat's 8 KB breaks SSO logins with large cookies); setMaxHeaderSize.sh overrides it. -->
     <Connector compressibleMimeType="text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json"
                compression="on"
                compressionMinSize="1024"
                connectionTimeout="20000"
+               maxHttpHeaderSize="32768"
                noCompressionUserAgents="gozilla, traviata"
                port="8080"
                protocol="org.apache.coyote.http11.Http11NioProtocol"
