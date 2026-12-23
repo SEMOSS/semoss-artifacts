@@ -288,6 +288,8 @@ COLLAB_WORK_REASONING_EFFORT
 COLLAB_ROUTINE_TIMEOUT_MINUTES	
 #characters of recalled memory added to a prompt [4000]
 COLLAB_MEMORY_PROMPT_CHARS	
+#true lets Collaboration learn from owner corrections and promote related memories into skills or notes
+COLLAB_LEARNING	false
 #size limit for one email attachment the agent downloads, in MB [10]
 COLLAB_ATTACHMENT_MAX_MB	
 #active compiled pages in an owner's llm-wiki notes bundle [40]
