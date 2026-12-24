@@ -33,8 +33,7 @@ semoss-artifacts/
 │   ├── home/pom.xml      # Maven: downloads + unpacks semosshome tar.gz → /opt/semosshome
 │   ├── war/pom.xml       # Maven: downloads + unpacks Monolith WAR → $TOMCAT_HOME/webapps/Monolith
 │   ├── web/pom.xml       # Maven: downloads + unpacks SemossWeb → $TOMCAT_HOME/webapps/SemossWeb
-│   ├── lib/pom.xml       # Maven: downloads + unpacks Monolith lib JARs → $TOMCAT_HOME/webapps/Monolith
-│   └── cluster/pom.xml   # For cluster/multi-node builds
+│   └── lib/pom.xml       # Maven: downloads + unpacks Monolith lib JARs → $TOMCAT_HOME/webapps/Monolith
 ├── x/
 │   ├── web.xml           # Canonical Monolith web.xml (deployed to WEB-INF/ at build time)
 │   ├── RDF_Map.prop      # Core SEMOSS runtime config (engine watchers, data paths, feature flags)

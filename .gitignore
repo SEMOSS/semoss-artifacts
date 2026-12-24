@@ -3,9 +3,6 @@
 !AGENTS.md
 !LICENSE
 !artifacts/
-artifacts/cluster/*
-!artifacts/cluster/pom.xml
-!artifacts/cluster/.mvn
 artifacts/home/*
 !artifacts/home/pom.xml
 !artifacts/home/.mvn
