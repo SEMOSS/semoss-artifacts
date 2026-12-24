@@ -3,7 +3,6 @@
 # ------------------------------------------------------------
 BaseFolder	/opt/semosshome
 INSIGHT_CACHE_DIR /opt/semosshome/InsightCache
-CSV_INSIGHT_CACHE_FOLDER CSV_Insights
 SOCIAL	/opt/semosshome/social.properties
 EMAIL_TEMPLATES	/opt/semosshome/emailTemplates/
 ADDITIONAL_REACTORS /opt/semosshome/reactors.json
