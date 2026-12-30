@@ -91,7 +91,7 @@ The default CMD for Ubuntu/UBI images starts Tomcat directly. For deployments th
 
 ### `runCS.sh`: primary production entrypoint
 
-Sources `runConfiguration.sh`, then starts Tomcat (`start.sh`).
+Sources `runConfiguration.sh`, starts `downloadLocationDatabase.sh` in the background, then starts Tomcat (`start.sh`).
 
 ### `runConfiguration.sh`: the configuration steps
 
@@ -173,6 +173,7 @@ OAuth/SSO configuration template. Contains no `<PLACEHOLDER>` sentinels: every v
 | `CUSTOM_AUDITLOGS_CONNECTION_URL=<url>` | `customAuditLogsDatabase.sh` | Audit logs SMSS |
 | `CUSTOM_COLLABORATION_CONNECTION_URL=<url>` | `customCollaborationDatabase.sh` | Collaboration SMSS |
 | `COLLABORATION_DATABASE_ENABLED`, `COLLAB_CLASSIFIER_ENGINE_ID`, `COLLAB_CLASSIFIER_CUTOFFS` | `setCollaborationProperties.sh` | `RDF_Map.prop` |
+| `USER_TRACKING_ENABLED=true` | `setUserTracking.sh`, `downloadLocationDatabase.sh` | `RDF_Map.prop`, and `/opt/semosshome/GeoIp2Artifacts/GeoLite2-City.mmdb`: the current DB-IP City Lite database from `https://download.db-ip.com`, which gives user tracking the country, state and city of a login. It downloads in the background while Tomcat starts. A database that is mounted there is used as it is, also without internet access |
 | `POI_MAX_FILE_COUNT` (entries one Office file can hold, default 5000), `POI_BYTE_ARRAY_MAX_MB` (MB POI reads into memory at once for one part, default 1024, max 2047) | `setPoiLimits.sh` | `RDF_Map.prop` |
 | `FILE_TRANSFER_LIMIT=<MB>` (also the old name `FILE_UPLOAD_LIMIT`) | `setFileUploadLimit.sh` | `RDF_Map.prop` |
 | `WHITE_LIST_DOMAINS=<list>` | `setWhiteListDomains.sh` | `RDF_Map.prop` |
